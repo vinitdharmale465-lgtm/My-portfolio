@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import './App.css';
 
@@ -9,29 +10,30 @@ const NAV = [
   { id: 'contact', label: 'Contact' },
 ];
 
-// TODO: replace with your real projects
 const PROJECTS = [
   {
-    title: 'Weather App',
-    desc: 'Shows live weather for any city using a public API.',
-    tech: ['React', 'API', 'CSS'],
-    github: 'https://github.com/vinitdharmale465-lgtm',
+    title: 'AI-Based Real-Time Flood Prediction',
+    desc: 'An AI-based system for real-time flood prediction, risk mapping and early warning for Alandi.',
+    tech: ['Python', 'Machine Learning', 'React', 'Node.js'],
+    github: 'https://github.com/vinitdharmale465-lgtm/AI-Based-Real-Time-Flood-Prediction-Risk-Mapping-and-Early-Warning-System-for-Alandi',
     live: '',
   },
   {
-    title: 'Portfolio Website',
-    desc: 'This site: responsive, built with React and plain CSS.',
-    tech: ['React', 'Vite', 'CSS'],
-    github: 'https://github.com/vinitdharmale465-lgtm',
+    title: 'Chat Server Application',
+    desc: 'A chat server application designed to enable communication between users.',
+    tech: ['Networking', 'Server', 'Programming'],
+    github: '',
     live: '',
   },
-  {
-    title: 'CI/CD Pipeline Demo',
-    desc: 'A Docker image built and deployed automatically with GitHub Actions.',
-    tech: ['Docker', 'GitHub Actions', 'Linux'],
-    github: 'https://github.com/vinitdharmale465-lgtm',
-    live: '',
-  },
+  
+{
+  title: 'Smart Parking Slot Detection System',
+  desc: 'A smart parking system designed to detect parking slot availability and help users find available parking spaces.',
+  tech: ['HTML', 'CSS', 'JavaScript'],
+  github: 'https://github.com/vinitdharmale465-lgtm/Smart-Parking-Slot-_Dection-System',
+  live: 'https://smart-parking-slot-dection-system.netlify.app/',
+},
+
 ];
 
 const SKILLS = [
@@ -48,19 +50,21 @@ function App() {
       return true;
     }
   });
+
   const [menuOpen, setMenuOpen] = useState(false);
 
   const finishIntro = () => {
     try {
       sessionStorage.setItem('introSeen', '1');
     } catch {
-      /* storage unavailable, ignore */
+      /* storage unavailable */
     }
     setShowIntro(false);
   };
 
   useEffect(() => {
     if (!showIntro) return;
+
     const timer = setTimeout(finishIntro, 2500);
     return () => clearTimeout(timer);
   }, [showIntro]);
@@ -76,9 +80,11 @@ function App() {
             <span>portfolio</span>
           </h1>
           <p>Vinit Dharmale | Developer</p>
+
           <div className="loading-bar">
             <div className="loading-progress"></div>
           </div>
+
           <button className="skip-btn" onClick={finishIntro}>
             Skip
           </button>
@@ -89,6 +95,7 @@ function App() {
 
   return (
     <div className="website">
+
       {/* Navigation */}
       <nav className="navbar">
         <a href="#home" className="logo">
@@ -106,7 +113,11 @@ function App() {
 
         <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
           {NAV.map((n) => (
-            <a key={n.id} href={`#${n.id}`} onClick={() => setMenuOpen(false)}>
+            <a
+              key={n.id}
+              href={`#${n.id}`}
+              onClick={() => setMenuOpen(false)}
+            >
               {n.label}
             </a>
           ))}
@@ -127,8 +138,8 @@ function App() {
           <h3>ENTC Student | Aspiring Cloud &amp; DevOps Engineer</h3>
 
           <p className="description">
-            I build web applications and I'm learning cloud and DevOps tools to
-            ship them properly. Take a look at what I've made so far.
+            I build web applications and I'm learning cloud and DevOps tools
+            to ship them properly. Take a look at what I've made so far.
           </p>
 
           <div className="chips">
@@ -155,7 +166,7 @@ function App() {
             >
               GitHub
             </a>
-            {/* TODO: put your real LinkedIn profile URL here */}
+
             <a
               href="https://www.linkedin.com/"
               target="_blank"
@@ -172,6 +183,7 @@ function App() {
           <div className="laptop">
             <div className="laptop-screen">
               <div className="screen-top">● ● ●</div>
+
               <pre className="code">
                 <code>
                   <span>const</span> developer = {'{'}
@@ -183,6 +195,7 @@ function App() {
                 </code>
               </pre>
             </div>
+
             <div className="laptop-base"></div>
           </div>
 
@@ -211,10 +224,12 @@ function App() {
               I'm an Electronics and Telecommunication Engineering student
               interested in technology and software development.
             </p>
+
             <p>
               I enjoy building applications, solving coding problems and
               exploring modern tools.
             </p>
+
             <p>
               Right now I'm learning web development, cloud computing and
               DevOps, with the goal of building real-world projects.
@@ -224,6 +239,7 @@ function App() {
               <a href="/Vinit-CV.pdf" className="btn" download>
                 Download CV
               </a>
+
               <a href="#portfolio" className="btn secondary">
                 View Projects
               </a>
@@ -253,6 +269,7 @@ function App() {
           {SKILLS.map((s) => (
             <div className="card" key={s.group}>
               <h3>{s.group}</h3>
+
               <div className="chips">
                 {s.items.map((i) => (
                   <span key={i}>{i}</span>
@@ -276,21 +293,27 @@ function App() {
           {PROJECTS.map((p) => (
             <article className="card project-card" key={p.title}>
               <h3>{p.title}</h3>
+
               <p>{p.desc}</p>
+
               <div className="chips">
                 {p.tech.map((t) => (
                   <span key={t}>{t}</span>
                 ))}
               </div>
+
               <div className="button-row">
-                <a
-                  href={p.github}
-                  className="btn secondary small"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Code
-                </a>
+                {p.github && (
+                  <a
+                    href={p.github}
+                    className="btn secondary small"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Code
+                  </a>
+                )}
+
                 {p.live && (
                   <a
                     href={p.live}
@@ -298,7 +321,7 @@ function App() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Live demo
+                    Live Demo
                   </a>
                 )}
               </div>
@@ -321,9 +344,11 @@ function App() {
         </a>
       </section>
 
+      {/* Footer */}
       <footer>
         <p>© 2026 Vinit Dharmale. All rights reserved.</p>
       </footer>
+
     </div>
   );
 }
