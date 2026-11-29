@@ -233,7 +233,7 @@ function App() {
             </p>
 
             <div className="button-row">
-              <a href="/Vinit-C.pdf" className="btn" download>
+              <a href="/Vinipdf" className="btn" download>
                 Download CV
               </a>
 
