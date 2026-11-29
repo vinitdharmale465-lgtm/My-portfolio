@@ -592,3 +592,80 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* ---------- GOOGLE CONTACT FORM ---------- */
+
+.contact-section {
+  text-align: center;
+}
+
+.contact-form {
+  width: 100%;
+  max-width: 700px;
+  margin: 40px auto 0;
+  padding: 20px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.contact-form iframe {
+  display: block;
+  width: 100%;
+  height: 650px;
+  border: none;
+  border-radius: 12px;
+  background: white;
+}
+
+@media (max-width: 768px) {
+  .contact-form {
+    padding: 10px;
+    margin-top: 25px;
+  }
+
+  .contact-form iframe {
+    height: 700px;
+  }
+}
+/* ---------- GOOGLE CONTACT FORM ---------- */
+
+
+/* ---------- CONTACT FORM ---------- */
+
+.contact-section {
+  text-align: center;
+}
+
+.contact-form {
+  width: 100%;
+  max-width: 600px;
+  margin: 30px auto 0;
+  padding: 15px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.contact-form iframe {
+  width: 100%;
+  height: 550px;
+  border: none;
+  display: block;
+  border-radius: 10px;
+  background: white;
+}
+
+@media (max-width: 768px) {
+  .contact-form {
+    padding: 8px;
+  }
+
+  .contact-form iframe {
+    height: 650px;
+  }
+}

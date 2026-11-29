@@ -1,7 +1,4 @@
-
-
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap');
+@import url('https://docs.google.com/forms/d/e/1FAIpQLSdiJ-xYf7uZNA49R9_c-oW0eyBztIQzpO_jftF8U64jQQ3VUQ/viewform?usp=header');
 
 :root {
   --bg: #09051b;
@@ -66,6 +63,7 @@ button:focus-visible {
   justify-content: center;
   background: linear-gradient(135deg, #22064b, #08051e);
   text-align: center;
+  color: var(--text);
 }
 
 .intro-content {
@@ -501,6 +499,26 @@ button:focus-visible {
   text-align: center;
 }
 
+.contact-form {
+  width: 100%;
+  max-width: 700px;
+  margin: 40px auto 0;
+  padding: 15px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.contact-form iframe {
+  display: block;
+  width: 100%;
+  height: 650px;
+  border: none;
+  border-radius: 10px;
+  background: white;
+}
+
 /* ---------- FOOTER ---------- */
 
 footer {
@@ -580,6 +598,15 @@ footer {
   .profile-photo {
     width: 210px;
     height: 210px;
+  }
+
+  .contact-form {
+    padding: 8px;
+    margin-top: 25px;
+  }
+
+  .contact-form iframe {
+    height: 750px;
   }
 }
 

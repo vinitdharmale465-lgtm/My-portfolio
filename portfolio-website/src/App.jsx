@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import './App.css';
 
@@ -15,8 +14,9 @@ const PROJECTS = [
     title: 'AI-Based Real-Time Flood Prediction',
     desc: 'An AI-based system for real-time flood prediction, risk mapping and early warning for Alandi.',
     tech: ['Python', 'Machine Learning', 'React', 'Node.js'],
-    github: 'https://github.com/vinitdharmale465-lgtm/AI-Based-Real-Time-Flood-Prediction-Risk-Mapping-and-Early-Warning-System-for-Alandi',
-    live: '',
+    github:
+      'https://github.com/vinitdharmale465-lgtm/AI-Based-Real-Time-Flood-Prediction-Risk-Mapping-and-Early-Warning-System-for-Alandi',
+    live: 'https://ai-based-real-time-flood-prediction-ivory.vercel.app/',
   },
   {
     title: 'Chat Server Application',
@@ -25,15 +25,14 @@ const PROJECTS = [
     github: '',
     live: '',
   },
-  
-{
-  title: 'Smart Parking Slot Detection System',
-  desc: 'A smart parking system designed to detect parking slot availability and help users find available parking spaces.',
-  tech: ['HTML', 'CSS', 'JavaScript'],
-  github: 'https://github.com/vinitdharmale465-lgtm/Smart-Parking-Slot-_Dection-System',
-  live: 'https://smart-parking-slot-dection-system.netlify.app/',
-},
-
+  {
+    title: 'Smart Parking Slot Detection System',
+    desc: 'A smart parking system designed to detect parking slot availability and help users find available parking spaces.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    github:
+      'https://github.com/vinitdharmale465-lgtm/Smart-Parking-Slot-_Dection-System',
+    live: 'https://smart-parking-slot-dection-system.netlify.app/',
+  },
 ];
 
 const SKILLS = [
@@ -41,6 +40,9 @@ const SKILLS = [
   { group: 'Tools', items: ['Git', 'GitHub', 'VS Code', 'Linux'] },
   { group: 'Learning', items: ['Docker', 'AWS', 'CI/CD', 'Networking'] },
 ];
+
+const FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSdiJ-xYf7uZNA49R9_c-oW0eyBztIQzpO_jftF8U64jQQ3VUQ/viewform?usp=header';
 
 function App() {
   const [showIntro, setShowIntro] = useState(() => {
@@ -95,7 +97,6 @@ function App() {
 
   return (
     <div className="website">
-
       {/* Navigation */}
       <nav className="navbar">
         <a href="#home" className="logo">
@@ -113,11 +114,7 @@ function App() {
 
         <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
           {NAV.map((n) => (
-            <a
-              key={n.id}
-              href={`#${n.id}`}
-              onClick={() => setMenuOpen(false)}
-            >
+            <a key={n.id} href={`#${n.id}`} onClick={() => setMenuOpen(false)}>
               {n.label}
             </a>
           ))}
@@ -138,8 +135,8 @@ function App() {
           <h3>ENTC Student | Aspiring Cloud &amp; DevOps Engineer</h3>
 
           <p className="description">
-            I build web applications and I'm learning cloud and DevOps tools
-            to ship them properly. Take a look at what I've made so far.
+            I build web applications and I'm learning cloud and DevOps tools to
+            ship them properly. Take a look at what I've made so far.
           </p>
 
           <div className="chips">
@@ -336,11 +333,16 @@ function App() {
           <h2>
             Contact <span>Me</span>
           </h2>
-          <p>Have an opportunity or a question? Send me an email.</p>
+          <p>Have an opportunity or a question? Send me a message.</p>
         </div>
 
-        <a href="mailto:vinitdharmale465@gmail.com" className="btn">
-          Send Email
+        <a
+          href={FORM_URL}
+          className="btn"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Send Message
         </a>
       </section>
 
@@ -348,7 +350,6 @@ function App() {
       <footer>
         <p>© 2026 Vinit Dharmale. All rights reserved.</p>
       </footer>
-
     </div>
   );
 }
